@@ -32,6 +32,7 @@ class StateViewModel(application: Application) : AndroidViewModel(application) {
     var scaleValueRed by mutableFloatStateOf(1f) // 0F..1F
     var scaleValueGreen by mutableFloatStateOf(1f) // 0F..1F
     var scaleValueBlue by mutableFloatStateOf(1f) // 0F..1F
+    var flipHorizontal by mutableStateOf(false)
 
     fun saveEffectInDatabase(effect: Effect, onEffectSaved: () -> Unit) {
         viewModelScope.launch(Dispatchers.IO) {

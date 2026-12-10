@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Flip
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Shuffle
@@ -48,8 +49,9 @@ fun EffectsDialog(
         initialScaleRedValue: Float = 1f,
         initialScaleGreenValue: Float = 1f,
         initialScaleBlueValue: Float = 1f,
+        initialFlipHorizontal: Boolean = false,
         onSaveEffects: (Float, Float, Float, Float, Float, Float, Float, Float, Float, Float) -> Unit,
-        onApplyEffects: (Float, Float, Float, Float, Float, Float, Float, Float, Float, Float) -> Unit
+        onApplyEffects: (Float, Float, Float, Float, Float, Float, Float, Float, Float, Float, Boolean) -> Unit
 ) {
     val blurValue = remember { mutableFloatStateOf(initialBlurValue) }
     val brightnessValue = remember { mutableFloatStateOf(initialBrightnessValue) }
@@ -61,6 +63,7 @@ fun EffectsDialog(
     val scaleRedValue = remember { mutableFloatStateOf(initialScaleRedValue) }
     val scaleGreenValue = remember { mutableFloatStateOf(initialScaleGreenValue) }
     val scaleBlueValue = remember { mutableFloatStateOf(initialScaleBlueValue) }
+    val flipHorizontal = remember { mutableStateOf(initialFlipHorizontal) }
     val isHueLocked = remember { mutableStateOf(false) }
     val isScaleLocked = remember { mutableStateOf(false) }
 
@@ -73,7 +76,8 @@ fun EffectsDialog(
                    hueBlueValue.floatValue,
                    scaleRedValue.floatValue,
                    scaleGreenValue.floatValue,
-                   scaleBlueValue.floatValue) {
+                   scaleBlueValue.floatValue,
+                   flipHorizontal.value) {
         onApplyEffects(blurValue.floatValue,
                        brightnessValue.floatValue,
                        contrastValue.floatValue,
@@ -83,7 +87,8 @@ fun EffectsDialog(
                        hueBlueValue.floatValue,
                        scaleRedValue.floatValue,
                        scaleGreenValue.floatValue,
-                       scaleBlueValue.floatValue)
+                       scaleBlueValue.floatValue,
+                       flipHorizontal.value)
     }
 
     fun resetValues() {
@@ -97,6 +102,7 @@ fun EffectsDialog(
         scaleRedValue.floatValue = 1F
         scaleGreenValue.floatValue = 1F
         scaleBlueValue.floatValue = 1F
+        flipHorizontal.value = false
     }
 
     AlertDialog(
@@ -108,6 +114,17 @@ fun EffectsDialog(
                             color = Color.White
                     )
                     Spacer(modifier = Modifier.weight(1f))
+                    IconButton(
+                            onClick = {
+                                flipHorizontal.value = !flipHorizontal.value
+                            }
+                    ) {
+                        Icon(
+                                imageVector = Icons.Rounded.Flip,
+                                contentDescription = "Flip Horizontal",
+                                tint = Color.White
+                        )
+                    }
                     IconButton(
                             onClick = {
                                 val randomEffect = EffectGenerator.generateRandomEffect()
