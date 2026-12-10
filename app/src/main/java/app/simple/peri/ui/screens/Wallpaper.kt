@@ -148,6 +148,7 @@ fun Wallpaper(navController: NavHostController, associatedWallpaper: Wallpaper? 
     var scaleValueGreen by remember { stateViewModel::scaleValueGreen } // 0F..1F
     var scaleValueBlue by remember { stateViewModel::scaleValueBlue } // 0F..1F
     var flipHorizontal by remember { stateViewModel::flipHorizontal }
+    var flipVertical by remember { stateViewModel::flipVertical }
     var tags by remember { mutableStateOf(emptyList<String>()) }
     val wallhavenTags = wallhavenViewModel.tags.collectAsState().value
     val setTimes = wallpaperUsageViewModel.dataFlow.collectAsState().value.find {
@@ -194,7 +195,8 @@ fun Wallpaper(navController: NavHostController, associatedWallpaper: Wallpaper? 
                 initialScaleGreenValue = scaleValueGreen,
                 initialScaleBlueValue = scaleValueBlue,
                 initialFlipHorizontal = flipHorizontal,
-                onApplyEffects = { blur, brightness, contrast, saturation, hueRed, hueGreen, hueBlue, scaleRed, scaleGreen, scaleBlue, flipHoriz ->
+                initialFlipVertical = flipVertical,
+                onApplyEffects = { blur, brightness, contrast, saturation, hueRed, hueGreen, hueBlue, scaleRed, scaleGreen, scaleBlue, flipHoriz, flipVert ->
                     blurValue = blur
                     brightnessValue = brightness
                     contrastValue = contrast
@@ -206,6 +208,7 @@ fun Wallpaper(navController: NavHostController, associatedWallpaper: Wallpaper? 
                     scaleValueGreen = scaleGreen
                     scaleValueBlue = scaleBlue
                     flipHorizontal = flipHoriz
+                    flipVertical = flipVert
                 },
                 onSaveEffects = { blur, brightness, contrast, saturation, hueRed, hueGreen, hueBlue, scaleRed, scaleGreen, scaleBlue ->
                     stateViewModel.saveEffectInDatabase(
@@ -417,7 +420,10 @@ fun Wallpaper(navController: NavHostController, associatedWallpaper: Wallpaper? 
                             contentDescription = null,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .graphicsLayer(scaleX = if (flipHorizontal) -1f else 1f)
+                                .graphicsLayer(
+                                        scaleX = if (flipHorizontal) -1f else 1f,
+                                        scaleY = if (flipVertical) -1f else 1f
+                                )
                                 .blur(blurValue.dp),
                             alignment = Alignment.Center,
                             contentScale = currentScale.value,
@@ -442,7 +448,10 @@ fun Wallpaper(navController: NavHostController, associatedWallpaper: Wallpaper? 
                             contentDescription = null,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .graphicsLayer(scaleX = if (flipHorizontal) -1f else 1f)
+                                .graphicsLayer(
+                                        scaleX = if (flipHorizontal) -1f else 1f,
+                                        scaleY = if (flipVertical) -1f else 1f
+                                )
                                 .blur(blurValue.dp),
                             alignment = Alignment.Center,
                             contentScale = currentScale.value,
