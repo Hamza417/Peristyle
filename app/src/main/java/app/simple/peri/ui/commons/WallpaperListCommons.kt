@@ -44,7 +44,6 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -115,11 +114,12 @@ fun WallpaperItem(
     var isSelected by remember { mutableStateOf(wallpaper.isSelected) }
     val showTagDialog = remember { mutableStateOf(false) }
 
-    var displayWidth by remember { mutableIntStateOf(0) }
-    var displayHeight by remember { mutableIntStateOf(0) }
+    val displayWidth = LocalDisplaySize.current.width
+    val displayHeight = LocalDisplaySize.current.height
 
-    displayWidth = LocalDisplaySize.current.width
-    displayHeight = LocalDisplaySize.current.height
+    val showProminentColorDot = remember {
+        MainComposePreferences.getShowProminentColorDot()
+    }
 
     val aspectRatio by remember {
         mutableFloatStateOf(
@@ -326,7 +326,7 @@ fun WallpaperItem(
                 }
 
                 // Prominent Color Dot
-                if (MainComposePreferences.getShowProminentColorDot() && wallpaper.prominentColor != TRANSPARENT) {
+                if (showProminentColorDot && wallpaper.prominentColor != TRANSPARENT) {
                     Icon(
                             imageVector = Icons.Rounded.Circle,
                             contentDescription = null,
@@ -567,10 +567,26 @@ fun SelectionMenu(
                                     it
                             )
                         }
-                        val intent = Intent(Intent.ACTION_SEND_MULTIPLE)
-                        intent.type = "image/*"
-                        intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(filesUri))
-                        context.startActivity(Intent.createChooser(intent, "Share Wallpapers"))
+                        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                            type = "image/*"
+                            putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(filesUri))
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        val chooser = Intent.createChooser(intent, "Share Wallpapers")
+
+                        // Grant URI permission explicitly as required by Android 18+
+                        intent.clipData = android.content.ClipData.newUri(context.contentResolver, "Share Wallpapers", ArrayList(filesUri)[0])
+                        for (uri in filesUri) {
+                            intent.clipData?.addItem(android.content.ClipData.Item(uri))
+                        }
+                        val resInfoList = context.packageManager.queryIntentActivities(chooser, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+                        for (resolveInfo in resInfoList) {
+                            val packageName = resolveInfo.activityInfo.packageName
+                            for (uri in filesUri) {
+                                context.grantUriPermission(packageName, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }
+                        }
+                        context.startActivity(chooser)
                     },
                     modifier = Modifier
                         .size(iconSize)
