@@ -15,7 +15,7 @@ Peristyle is created to be an extremely simple and sophisticated wallpaper manag
 - Apply blur and color filters dynamically on any wallpaper before applying.
 - Simple yet pretty animations with proper optimizations.
 - Compress or reduce images on the fly.
-- No ads, no tracking, no analytics, no internet permissions, no unnecessary permissions.
+- No ads, no tracking, no analytics, no unnecessary permissions.
 - Auto wallpaper change support with dedicated folders and tags for each screen.
 - Change wallpaper using app's live wallpaper
 - Edit and apply filters on wallpapers losslessly in realtime.
@@ -55,12 +55,14 @@ Peristyle supports triggering the AutoWallpaperService externally using the foll
 
 ## Permission Usage
 
-Peristyle needs `MANAGE_EXTERNAL_STORAGE` and `READ_MEDIA_IMAGES` to be allowed to show the system wallpapers in the app.
-This has been discussed in [Issue #72](https://github.com/Hamza417/Peristyle/issues/72#issuecomment-2357558761).
+Peristyle requests the following permissions.
 
-The `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` permission is used to run the AutoWallpaperService whenever required.
-
-Additionally, requires access to any wallpaper directories the user specifies.
+- **Storage / Media (`MANAGE_EXTERNAL_STORAGE`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`)**: Required to browse, read, modify, and manage local images. All files access is needed to access scan `.nomedia` folders, and access system wallpapers. (Discussed in [Issue #72](https://github.com/Hamza417/Peristyle/issues/72#issuecomment-2357558761))
+- **`READ_MEDIA_IMAGES`**: Another requirement to access current system wallpaper. (Discussed in [Issue #72](https://github.com/Hamza417/Peristyle/issues/72#issuecomment-2357558761))
+- **`INTERNET`**: Required exclusively for the built-in **WallHaven** client to browse and download wallpapers from the internet.
+- **`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`**: Used to ensure the **Auto Wallpaper Service** is allowed to start in the background.
+- **`POST_NOTIFICATIONS`**: For notifications.
+- **`REQUEST_DELETE_PACKAGES`**: Used to uninstall live wallpapers from the app.
 
 ## Translate
 
