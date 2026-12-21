@@ -101,6 +101,13 @@ class Wallpaper() : Comparable<Wallpaper>, Serializable, Parcelable {
             WallpaperSort.SIZE -> size.compareTo(other.size)
             WallpaperSort.WIDTH -> width!!.compareTo(other.width!!)
             WallpaperSort.HEIGHT -> height!!.compareTo(other.height!!)
+            WallpaperSort.COLOR -> {
+                val thisHsv = FloatArray(3)
+                val otherHsv = FloatArray(3)
+                Color.colorToHSV(prominentColor, thisHsv)
+                Color.colorToHSV(other.prominentColor, otherHsv)
+                thisHsv[0].compareTo(otherHsv[0])
+            }
             else -> 0
         }
     }

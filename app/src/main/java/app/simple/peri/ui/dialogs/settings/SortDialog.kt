@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SortByAlpha
 import androidx.compose.material.icons.rounded.Straighten
@@ -38,6 +39,7 @@ fun SortDialog(onDismiss: () -> Unit) {
             Pair(stringResource(R.string.size), WallpaperSort.SIZE),
             Pair(stringResource(R.string.width), WallpaperSort.WIDTH),
             Pair(stringResource(R.string.height), WallpaperSort.HEIGHT),
+            Pair(stringResource(R.string.color), WallpaperSort.COLOR),
             Pair(stringResource(R.string.random), WallpaperSort.RANDOM)
     )
 
@@ -84,6 +86,7 @@ fun SortDialog(onDismiss: () -> Unit) {
                                 WallpaperSort.SIZE -> Icons.Rounded.Straighten
                                 WallpaperSort.WIDTH -> Icons.Rounded.SwapHoriz
                                 WallpaperSort.HEIGHT -> Icons.Rounded.SwapVert
+                                WallpaperSort.COLOR -> Icons.Rounded.Palette
                                 else -> Icons.Rounded.Shuffle
                             }
 

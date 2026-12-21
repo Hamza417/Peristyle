@@ -11,6 +11,7 @@ object WallpaperSort {
     const val SIZE = "size"
     const val WIDTH = "width"
     const val HEIGHT = "height"
+    const val COLOR = "color"
     const val RANDOM = "random"
 
     const val ASC = "asc"
@@ -29,6 +30,7 @@ object WallpaperSort {
             SIZE -> sortBySize()
             WIDTH -> sortByWidth()
             HEIGHT -> sortByHeight()
+            COLOR -> sortByColor()
             RANDOM -> randomize()
         }
     }
@@ -77,6 +79,20 @@ object WallpaperSort {
         } else {
             sortByDescending { it.height }
         }
+    }
+
+    private fun ArrayList<Wallpaper>.sortByColor() {
+        if (isOrderAsc()) {
+            sortBy { getHue(it.prominentColor) }
+        } else {
+            sortByDescending { getHue(it.prominentColor) }
+        }
+    }
+
+    private fun getHue(color: Int): Float {
+        val hsv = FloatArray(3)
+        android.graphics.Color.colorToHSV(color, hsv)
+        return hsv[0]
     }
 
     private fun ArrayList<Wallpaper>.randomize() {
