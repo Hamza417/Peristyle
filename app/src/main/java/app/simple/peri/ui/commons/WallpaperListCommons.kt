@@ -1,11 +1,13 @@
 package app.simple.peri.ui.commons
 
 import android.content.Intent
+import android.graphics.Color.TRANSPARENT
 import android.graphics.drawable.Drawable
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +27,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Label
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.MoveUp
@@ -305,6 +309,33 @@ fun WallpaperItem(
 
                         WallpaperDimensionsText(wallpaper, displayWidth, displayHeight, isSelected)
                     }
+                } else if (isSelected) { // We only need the checkmark overlay here if details are off, but it is selected
+                    Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(Color.Black.copy(alpha = 0.5f)),
+                            contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(48.dp)
+                        )
+                    }
+                }
+
+                // Prominent Color Dot
+                if (MainComposePreferences.getShowProminentColorDot() && wallpaper.prominentColor != TRANSPARENT) {
+                    Icon(
+                            imageVector = Icons.Rounded.Circle,
+                            contentDescription = null,
+                            tint = Color(wallpaper.prominentColor),
+                            modifier = Modifier
+                                .padding(12.dp)
+                                .size(12.dp)
+                                .align(Alignment.TopEnd)
+                    )
                 }
             }
         }

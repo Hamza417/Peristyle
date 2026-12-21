@@ -306,4 +306,6 @@
     <string name="orientation">Orientation</string>
     <string name="aspect_ratio">Aspect Ratio</string>
     <string name="megapixels">Megapixels</string>
+    <string name="prominent_color_dot">Prominent Color Dot</string>
+    <string name="prominent_color_dot_summary">Show a colored dot on the top right corner of the wallpaper thumbnail.</string>
 </resources>

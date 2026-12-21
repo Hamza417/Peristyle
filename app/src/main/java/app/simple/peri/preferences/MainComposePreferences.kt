@@ -82,6 +82,7 @@ object MainComposePreferences {
     private const val SAVED_DEVICE_RESOLUTION = "device_resolution"
     private const val WALLPAPER_CROP_MODE = "wallpaper_crop_mode"
     private const val NOTIFICATION_DELETE_BUTTON = "notification_delete_button"
+    private const val PROMINENT_COLOR_DOT = "prominent_color_dot"
 
     const val DISABLE_ANIMATIONS = "disable_animations"
     const val PREDICTIVE_BACK = "predictive_back"
@@ -159,6 +160,16 @@ object MainComposePreferences {
 
     fun setShowImageShadow(value: Boolean) {
         getSharedPreferences().edit().putBoolean(IMAGE_SHADOW, value).apply()
+    }
+
+    // ----------------------------------------------------------------------------------------------------- //
+
+    fun getShowProminentColorDot(): Boolean {
+        return getSharedPreferences().getBoolean(PROMINENT_COLOR_DOT, false)
+    }
+
+    fun setShowProminentColorDot(value: Boolean) {
+        getSharedPreferences().edit().putBoolean(PROMINENT_COLOR_DOT, value).apply()
     }
 
     // ----------------------------------------------------------------------------------------------------- //

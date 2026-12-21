@@ -172,6 +172,14 @@ fun Settings(navController: NavController? = null) {
                     MainComposePreferences.setShowWarningIndicator(it.invert())
                 }
             }
+
+            SwitchPreference(
+                    title = stringResource(R.string.prominent_color_dot),
+                    description = stringResource(R.string.prominent_color_dot_summary),
+                    checked = MainComposePreferences.getShowProminentColorDot()
+            ) {
+                MainComposePreferences.setShowProminentColorDot(it)
+            }
         }
         item { // Data
             val showSortDialog = remember { mutableStateOf(false) }
