@@ -53,8 +53,8 @@ android {
         minSdk = 24
         //noinspection OldTargetApi
         targetSdk = 36
-        versionCode 988
-        versionName "v9.8.8"
+        versionCode 990
+        versionName "v9.9.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
