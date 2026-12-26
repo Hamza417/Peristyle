@@ -11,17 +11,21 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -469,6 +473,27 @@ fun ImageCard(wallpaper: WallhavenWallpaper, navController: NavController? = nul
                         )
 
                         WallpaperDimensionsText(wallpaper, LocalDisplaySize.current.width, LocalDisplaySize.current.height)
+                    }
+                }
+
+                // Prominent Color Dot
+                if (MainComposePreferences.getShowProminentColorDot() && wallpaper.colors.isNotEmpty()) {
+                    val color = try {
+                        Color(wallpaper.colors[0].toColorInt())
+                    } catch (_: Exception) {
+                        Color.Transparent
+                    }
+
+                    if (color != Color.Transparent) {
+                        Icon(
+                                imageVector = Icons.Rounded.Circle,
+                                contentDescription = null,
+                                tint = color,
+                                modifier = Modifier
+                                    .padding(12.dp)
+                                    .size(12.dp)
+                                    .align(Alignment.TopEnd)
+                        )
                     }
                 }
             }
