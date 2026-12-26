@@ -1,7 +1,6 @@
 package app.simple.peri.ui.commons
 
 import android.content.Intent
-import android.graphics.Color.TRANSPARENT
 import android.graphics.drawable.Drawable
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -56,6 +55,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -326,7 +326,10 @@ fun WallpaperItem(
                 }
 
                 // Prominent Color Dot
-                if (showProminentColorDot && wallpaper.prominentColor != TRANSPARENT) {
+                if (showProminentColorDot &&
+                        wallpaper.prominentColor != Color.Transparent.toArgb() &&
+                        wallpaper.prominentColor != Color.DarkGray.toArgb() &&
+                        wallpaper.prominentColor != 0) {
                     Icon(
                             imageVector = Icons.Rounded.Circle,
                             contentDescription = null,
