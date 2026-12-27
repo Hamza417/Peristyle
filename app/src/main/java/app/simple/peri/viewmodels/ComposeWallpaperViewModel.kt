@@ -268,6 +268,9 @@ class ComposeWallpaperViewModel(application: Application) : AndroidViewModel(app
                     val originalFile = wallpaper.filePath.toFile()
                     val dest = File(toPath, originalFile.name)
 
+                    // copyTo() deletes an existing target first, so moving a file onto itself would lose it
+                    if (dest.canonicalFile == originalFile.canonicalFile) return@forEach
+
                     originalFile.copyTo(dest, overwrite = true)
                     originalFile.delete()
 
